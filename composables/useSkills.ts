@@ -117,7 +117,7 @@ const initSkills = () => {
   }
 
   const skillPlus = (id: number) => {
-    if (isSkillAvailable(id)) {
+    if (isSkillAvailable(id) && skills[id]) {
       if (skills[id].lv !== skills[id].maxlv) {
         skills[id].lv++
       }
@@ -125,7 +125,7 @@ const initSkills = () => {
   }
 
   const skillMinus = (id: number) => {
-    if (isSkillAvailable(id)) {
+    if (isSkillAvailable(id) && skills[id]) {
       if (skills[id].lv !== skills[id].minlv) {
         skills[id].lv--
       }
@@ -133,14 +133,14 @@ const initSkills = () => {
   }
 
   const skillMaster = (id: number) => {
-    if (isSkillAvailable(id)) {
+    if (isSkillAvailable(id) && skills[id]) {
       skills[id].lv = skills[id].maxlv
     }
   }
 
   const hasGlow = (id: number): boolean => {
     const available = isSkillAvailable(id)
-    return available && skills[id].lv === 0
+    return !!(available && skills[id] && skills[id].lv === 0)
   }
 
   const getAllSkillIds = () => {
