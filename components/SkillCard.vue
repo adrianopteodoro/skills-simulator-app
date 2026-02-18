@@ -7,7 +7,7 @@
         <button class="minus" @click.prevent="skillMinus(id)">-</button>
         <button class="master" @click.prevent="skillMaster(id)">M</button>
       </span>
-      <span class="level">{{ skills[id].lv }} / {{ skills[id].maxlv }}</span>
+      <span class="level" v-if="skills[id]">{{ skills[id]?.lv }} / {{ skills[id]?.maxlv }}</span>
       <div v-if="skillInfo" class="info">
         <span class="skillname">{{ skillInfo.skillname }}</span>
         <span class="skillreqs">{{ skillInfo.skillreqs }}</span>
@@ -21,7 +21,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useSkills } from '~/composables/useSkills'
+import { useSkills } from '../composables/useSkills'
 
 const props = defineProps<{
   id: number

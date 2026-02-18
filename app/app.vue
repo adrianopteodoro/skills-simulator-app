@@ -5,6 +5,10 @@
   </div>
 </template>
 
+<script setup lang="ts">
+import SkillsContainer from '../components/SkillsContainer.vue'
+</script>
+
 <style>
 * {
   box-sizing: border-box;

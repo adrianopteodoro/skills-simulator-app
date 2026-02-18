@@ -19,7 +19,10 @@ type SkillPosition = {
   top: string
 }
 
-export const useSkills = () => {
+// Singleton instance to ensure shared state across components
+let skillsState: ReturnType<typeof initSkills> | null = null
+
+const initSkills = () => {
   const skills = reactive<Record<number, SkillLevel>>({
     1: { lv: 1, maxlv: 8, minlv: 1 },
     2: { lv: 0, maxlv: 6, minlv: 0 },
@@ -72,11 +75,13 @@ export const useSkills = () => {
     let doneshow = false
     for (const [skillId, reqLevel] of Object.entries(require[id as keyof typeof require] || {})) {
       const id_num = parseInt(skillId)
-      if (skills[id_num].lv >= reqLevel) {
+      if (skills[id_num] && skills[id_num].lv >= reqLevel) {
         doneshow = true
       }
-      if (skills[id_num].lv < reqLevel) {
-        skills[id].lv = 0
+      if (skills[id_num] && skills[id_num].lv < reqLevel) {
+        if (skills[id]) {
+          skills[id].lv = 0
+        }
       }
     }
     return doneshow
@@ -86,6 +91,7 @@ export const useSkills = () => {
     const skillData = skillsinfo[id]
     if (!skillData) return null
 
+    if (!skills[id]) return null
     const currentLv = skills[id].lv
     if (skillData[currentLv]) {
       return skillData[currentLv]
@@ -107,7 +113,7 @@ export const useSkills = () => {
   }
 
   const getSkillOpacity = (id: number): number => {
-    return skills[id].lv === 0 ? 0.5 : 1
+    return skills[id]?.lv === 0 ? 0.5 : 1
   }
 
   const skillPlus = (id: number) => {
@@ -138,7 +144,7 @@ export const useSkills = () => {
   }
 
   const getAllSkillIds = () => {
-    return Object.keys(skills).map(Number)
+    return Object.keys(skills).map(Number).sort()
   }
 
   return {
@@ -158,3 +164,11 @@ export const useSkills = () => {
     getAllSkillIds
   }
 }
+
+export const useSkills = () => {
+  if (!skillsState) {
+    skillsState = initSkills()
+  }
+  return skillsState
+}
+

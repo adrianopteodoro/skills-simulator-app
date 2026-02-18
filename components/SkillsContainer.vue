@@ -6,7 +6,8 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useSkills } from '~/composables/useSkills'
+import SkillCard from './SkillCard.vue'
+import { useSkills } from '../composables/useSkills'
 
 const { getAllSkillIds } = useSkills()
 
